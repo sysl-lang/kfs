@@ -21,12 +21,12 @@ among_problems(ps: Buf[Problem], want: Problem) -> bool
 // Print what a run found, did and left: the first thing to read when an assertion below fails.
 show_run(r: FsckReport)
     for p in r.found.view()
-        print("found: " + describe(p))
+        println("found: " + describe(p))
     for d in r.done.view()
-        print("done: " + d)
+        println("done: " + d)
     for p in r.left.view()
-        print("left: " + describe(p))
-    print(s"exit ${r.code}, ${r.rounds} rounds")
+        println("left: " + describe(p))
+    println(s"exit ${r.code}, ${r.rounds} rounds")
 
 // Run `fsck -y` on an image that must hold `want`: it must be found, everything repaired (exit 1), and a
 // second run, and the checker, must find the image clean.

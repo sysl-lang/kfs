@@ -233,7 +233,7 @@ advance_head_to[D: BlockDevice](fs: *Fs[D, HostPlatform], target: u32)
 checked_clean[D: BlockDevice](dev: *D) -> Report
     val rep = check(dev)
     for p in rep.problems.view()
-        print("checker: " + describe(p))
+        println("checker: " + describe(p))
     assert(rep.clean())
     rep
 

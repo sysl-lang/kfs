@@ -89,11 +89,11 @@ private every_write(base: *RamDevice, op: &Fn(*CrashDevice[RamDevice]) -> unit) 
                     else if v == after
                         l.after += 1
                     else
-                        print(s"crash at write $n of $total, mode $mode: neither the state before nor the state after")
+                        println(s"crash at write $n of $total, mode $mode: neither the state before nor the state after")
                         panic("a crash left an intermediate state")
                     l.points += 1
                     rewound(&cd, base)
-    print(s"every-write loop: $total writes, ${l.points} crash points, ${l.before} before and ${l.after} after")
+    println(s"every-write loop: $total writes, ${l.points} crash points, ${l.before} before and ${l.after} after")
     l
 
 // The checkpoint's loop: there the visible state is the same before and after, and every crash point
@@ -122,7 +122,7 @@ private every_write_same(base: *RamDevice, op: &Fn(*CrashDevice[RamDevice]) -> u
                     l.points += 1
                     l.after += 1
                     rewound(&cd, base)
-    print(s"every-write loop (checkpoint): $total writes, ${l.points} crash points, all the same state")
+    println(s"every-write loop (checkpoint): $total writes, ${l.points} crash points, all the same state")
     l
 
 // -- The operations -----------------------------------------------------------------------------------

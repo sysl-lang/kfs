@@ -255,7 +255,7 @@ private walk_with(fs: *HostFs, ino: u64, crc: bool) -> Seen
 private walk(fs: *HostFs, ino: u64) -> Seen
     val s = walk_with(fs, ino, true)
     if s.why.len > 0
-        print("extent tree oracle: " + s.why)
+        println("extent tree oracle: " + s.why)
         panic("the tree breaks a rule of section 9")
     s
 
@@ -1414,7 +1414,7 @@ private run_model(seed: u64, root_max: u16, node_max: u16, low: u64, high: u64, 
         if step % 16 == 15 then settle(&fs)
         if why.len == 0 then why = check(&fs, ino, m, baseline, &rng, step % 64 == 63, from, to)
         if why.len > 0
-            print(s"extent model: seed $seed, root max $root_max, node max $node_max, step $step: $why")
+            println(s"extent model: seed $seed, root max $root_max, node max $node_max, step $step: $why")
             panic("the extent tree disagrees with the model")
         val d = ok_depth(depth_of(&fs, ino))
         if d > out.deepest then out.deepest = d
@@ -1423,7 +1423,7 @@ private run_model(seed: u64, root_max: u16, node_max: u16, low: u64, high: u64, 
     var again = mounted_fs(&dev)
     val final = check(&again, ino, m, baseline, &rng, true, 0, 0)
     if final.len > 0
-        print(s"extent model: seed $seed after a remount: $final")
+        println(s"extent model: seed $seed after a remount: $final")
         panic("the extent tree disagrees with the model after a remount")
     // And the checker, which shares no code with the tree or with this oracle, finds nothing wrong.
     val _ = checked_clean(&dev)
@@ -1466,4 +1466,4 @@ model_real_sizes()
 
 // What a run did, for the log of a failing test.
 private stats(o: Outcome)
-    print(s"extent model: deepest ${o.deepest}, refused ${o.refused}, inserts ${o.inserts}, removals ${o.removes}, conversions ${o.converts}, merges ${o.merges}")
+    println(s"extent model: deepest ${o.deepest}, refused ${o.refused}, inserts ${o.inserts}, removals ${o.removes}, conversions ${o.converts}, merges ${o.merges}")

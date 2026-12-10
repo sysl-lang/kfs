@@ -112,7 +112,7 @@ private every_crash(name: string, base: *RamDevice, op: &Fn(*CrashDevice[RamDevi
                     if k == 0 then t.before += 1 else if k == 1 then t.after += 1 else t.middle += 1
                     t.points += 1
                     rewind_all(&cd, base)
-    print(s"$name: $total writes, ${t.points} crash points: ${t.before} before, ${t.after} after, ${t.middle} between, ${t.orphaned} with an orphan list to finish")
+    println(s"$name: $total writes, ${t.points} crash points: ${t.before} before, ${t.after} after, ${t.middle} between, ${t.orphaned} with an orphan list to finish")
     t
 
 // Judge against exact states: before, after, and an optional intermediate.

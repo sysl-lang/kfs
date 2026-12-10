@@ -93,7 +93,7 @@ private every_crash(name: string, base: *RamDevice, op: &Fn(*CrashDevice[RamDevi
                     else panic(s"$name: a crash at write $n left a state that is neither before nor after")
                     t.points += 1
                     rewind_all(&cd, base)
-    print(s"$name: $total writes, ${t.points} crash points: ${t.before} before, ${t.after} after")
+    println(s"$name: $total writes, ${t.points} crash points: ${t.before} before, ${t.after} after")
     assert(t.before > 0 && t.after > 0)
     t
 

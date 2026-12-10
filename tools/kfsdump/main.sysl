@@ -11,7 +11,7 @@ import sh.sysl.kfshost.run_dump
 
 main(args: []string)
     run_dump(args[1..]) match
-        Ok(text) -> print(text)
+        Ok(text) -> println(text)
         Err(why) ->
-            print(why)
+            println(why)
             exit(1)

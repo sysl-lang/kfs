@@ -11,10 +11,10 @@ main(args: []string)
     val entropy = host_entropy() match
         Some(e) -> e
         None ->
-            print("mkfs.kfs: cannot read /dev/urandom")
+            println("mkfs.kfs: cannot read /dev/urandom")
             exit(1)
     run_mkfs(args[1..], entropy.view(), host_now()) match
-        Ok(text) -> print(text)
+        Ok(text) -> println(text)
         Err(why) ->
-            print(why)
+            println(why)
             exit(1)

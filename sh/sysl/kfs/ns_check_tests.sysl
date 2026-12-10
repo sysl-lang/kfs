@@ -45,7 +45,7 @@ clean_after_workload()
     assert(!alive(&fs, e))
     val rep = report(&fs)
     for p in rep.problems.view()
-        print("checker: " + describe(p))
+        println("checker: " + describe(p))
     assert(rep.clean())
 
 private with_size_of(s: u64) -> SetAttr

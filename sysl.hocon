@@ -8,7 +8,7 @@
 
 package {
   name    = "kfs"
-  version = "0.1.2"
+  version = "0.1.3"
 }
 
 // The 20,000-extent crash loop (`file_crash_tests.sysl`) walks every write of a shrinking truncate and

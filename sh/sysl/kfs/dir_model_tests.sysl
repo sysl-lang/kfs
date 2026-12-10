@@ -80,7 +80,7 @@ private run_model(seed: u64, ops: u64, ids: u64, cap: u64) -> Run
         if present[usize(k)] then take_out(&fs, d, pool_name(k).view())
     assert(dir_inode(&fs, d).blocks == 0 && dir_inode(&fs, d).size == 0)
     val _ = dir_clean(&fs)
-    print(s"model: ${r.inserts} inserts, ${r.removes} removals, ${r.refused} refused, at most ${r.most} names")
+    println(s"model: ${r.inserts} inserts, ${r.removes} removals, ${r.refused} refused, at most ${r.most} names")
     r
 
 @test("§10 model, keyed hash: 4000 alternating inserts and removals of names 5-200 bytes, index max 4")

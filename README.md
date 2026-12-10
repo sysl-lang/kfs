@@ -16,7 +16,7 @@ package is wrong.
 
 ```hocon
 dependencies {
-  kfs { git = "github.com/sysl-lang/kfs", version = "0.1.0" }
+  kfs { git = "github.com/sysl-lang/kfs", version = "0.1.3" }
 }
 ```
 

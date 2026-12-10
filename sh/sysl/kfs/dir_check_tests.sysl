@@ -41,7 +41,7 @@ private code_of(p: Problem) -> string
 private only(dev: *RamDevice, want: Problem)
     val rep = check(dev)
     for p in rep.problems.view()
-        print("checker: " + code_of(p))
+        println("checker: " + code_of(p))
     assert(rep.problems.len() == 1 && code_of(rep.problems[0]) == code_of(want))
 
 // The checker finds `want` among its problems.
@@ -52,7 +52,7 @@ private among(dev: *RamDevice, want: Problem)
         if code_of(p) == code_of(want) then found = true
     if !found
         for p in rep.problems.view()
-            print("checker: " + code_of(p))
+            println("checker: " + code_of(p))
     assert(found)
 
 // How an operation refused a broken directory block: 100 x the block + the fault; 0 for success, 1 for

@@ -150,7 +150,7 @@ private stream(seed: u64)
         if used < last_used then checkpoints_seen += 1
         last_used = used
 
-    print(s"stream $seed: $steps steps, $waited waits, $committer_moves committer moves, $checkpoints_seen checkpoints, $frozen_seen steps with a frozen copy, at most ${most_used} of 1023 log blocks used")
+    println(s"stream $seed: $steps steps, $waited waits, $committer_moves committer moves, $checkpoints_seen checkpoints, $frozen_seen steps with a frozen copy, at most ${most_used} of 1023 log blocks used")
     assert(waited > 0)
     assert(checkpoints_seen > 0)
     assert(frozen_seen > 0)

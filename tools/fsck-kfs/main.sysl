@@ -12,5 +12,5 @@ import sh.sysl.kfshost.run_fsck
 
 main(args: []string)
     val r = run_fsck(args[1..])
-    print(r.text)
+    println(r.text)
     exit(int(r.code))
